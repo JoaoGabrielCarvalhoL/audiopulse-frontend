@@ -1,0 +1,88 @@
+<div class="min-h-screen flex flex-col bg-gray-950 text-gray-100">
+
+  <section class="relative bg-gray-900 overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center py-20 px-6 gap-10">
+      <div class="flex-1 flex flex-col gap-6">
+        <h1 class="text-5xl font-extrabold">MediaPulse 🎵</h1>
+        <p class="text-gray-300 max-w-lg">Baixe áudios e vídeos de forma rápida e prática, direto do YouTube.</p>
+        <a href="#download" class="w-max bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-500 transition hover:scale-110">Começar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="max-w-7xl mx-auto py-16 px-6 grid md:grid-cols-3 gap-10">
+    <div class="bg-gray-800 p-6 rounded-2xl flex flex-col items-center gap-4 text-center hover:bg-gray-700 transition">
+      <i class="fa fa-music text-4xl text-indigo-500"></i>
+      <h3 class="text-xl font-semibold">Baixar MP3</h3>
+      <p class="text-gray-300">Transforme vídeos em áudio rapidamente e salve na sua biblioteca.</p>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-2xl flex flex-col items-center gap-4 text-center hover:bg-gray-700 transition">
+      <i class="fa fa-video-camera text-4xl text-indigo-500"></i>
+      <h3 class="text-xl font-semibold">Baixar MP4</h3>
+      <p class="text-gray-300">Baixe vídeos completos em alta qualidade diretamente para seu dispositivo.</p>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-2xl flex flex-col items-center gap-4 text-center hover:bg-gray-700 transition">
+      <i class="fa fa-bolt text-4xl text-indigo-500"></i>
+      <h3 class="text-xl font-semibold">Seu acervo do YouTube, a um clique de distância.</h3>
+      <p class="text-gray-300">YouTube na Mão. Rápido. Fácil. Offline.</p>
+    </div>
+  </section>
+
+  <section id="download" class="max-w-3xl mx-auto py-16 px-6 flex flex-col gap-6 bg-gray-900 rounded-2xl shadow-xl">
+    <h2 class="text-3xl font-bold text-center">Cole o link do vídeo e baixe agora!</h2>
+
+    <input
+      type="text"
+      [(ngModel)]="url"
+      placeholder="https://youtube.com/..."
+      class="w-full px-4 py-3 bg-gray-800 text-gray-100 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400 transition"
+    />
+
+    <div class="flex justify-center gap-4 mt-4">
+
+      @if(!media) {
+        <button
+        (click)="getMediaFromUrl()"
+        [disabled]="!url"
+        class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed">
+        Procurar
+        </button>
+      } @else {
+         <button
+        (click)="downloadAudio()"
+        [disabled]="!media"
+        class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Baixar MP3
+      </button>
+
+      <button
+        (click)="downloadVideo()"
+        [disabled]="!media"
+        class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Baixar MP4
+      </button>
+      }
+    </div>
+
+    @if(isLoading) {
+      <div class="flex justify-center items-center mt-4">
+        <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    }
+
+    @if (media) {
+      <div class="flex flex-col gap-2 bg-gray-800 rounded-xl p-4 mt-6">
+        <img [src]="media.thumbnails?.at(1)?.url" alt="thumbnail" class="rounded-xl w-full object-cover h-48" />
+        <h2 class="text-lg font-semibold text-gray-100">{{ media.title }}</h2>
+        <p class="text-sm text-gray-300">{{ media.uploader }}</p>
+      </div>
+    }
+
+  </section>
+
+  <footer class="w-full bg-gray-900 py-12 mt-24 flex flex-col items-center gap-6">
+    <span class="text-gray-400">@2025 MediaPulse - Todos os direitos reservados</span>
+  </footer>
+

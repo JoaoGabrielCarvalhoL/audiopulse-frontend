@@ -1,2 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+@import 'ngx-toastr/toastr';
+
+.toast-success {
+  background-color: rgb(79 70 229) !important;   /* green-500 */
+  color: white !important;
+}
+
+.toast {
+  margin-top: 0.75rem !important;   /* spacing tailwind */
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4) !important;
+}
